@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predictive Delta RTC — Live Benchmark</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-title">
+      <h1>PREDICTIVE DELTA RTC</h1>
+      <span class="subtitle">Live Compression Benchmark</span>
+    </div>
+    <div class="top-bar-controls">
+      <select id="scenario-select" disabled>
+        <option value="">Loading scenarios...</option>
+      </select>
+      <button id="btn-start" class="btn btn-start" disabled>&#9654; Start</button>
+      <button id="btn-stop" class="btn btn-stop" disabled>&#9632; Stop</button>
+      <div class="progress-container">
+        <span class="progress-label">Progress</span>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-text" id="progress-text">0%</span>
+      </div>
+      <div class="ws-status" id="ws-status" title="WebSocket disconnected">
+        <span class="ws-dot"></span>
+        <span class="ws-label">Disconnected</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="chart-row">
+      <div class="card chart-card">
+        <h2>Bytes Per Message <span class="card-hint">(Real-Time)</span></h2>
+        <div class="chart-wrap">
+          <canvas id="line-chart"></canvas>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <h2>Cumulative Bandwidth</h2>
+        <div class="chart-wrap">
+          <canvas id="bar-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-row">
+      <div class="card stats-card">
+        <h2>Compression Ratios</h2>
+        <div class="stats-grid" id="ratio-stats">
+          <div class="stat-item transport-raw">
+            <span class="stat-label">Raw JSON</span>
+            <span class="stat-value" id="ratio-raw">1.00x</span>
+          </div>
+          <div class="stat-item transport-gzip">
+            <span class="stat-label">Gzip</span>
+            <span class="stat-value" id="ratio-gzip">--</span>
+          </div>
+          <div class="stat-item transport-jsonpatch">
+            <span class="stat-label">JSON Patch</span>
+            <span class="stat-value" id="ratio-jsonPatch">--</span>
+          </div>
+          <div class="stat-item transport-preddelta hero-stat">
+            <span class="stat-label">Predictive Delta</span>
+            <span class="stat-value" id="ratio-predictiveDelta">--</span>
+          </div>
+        </div>
+      </div>
+      <div class="card stats-card">
+        <h2>Bandwidth Savings</h2>
+        <div class="stats-grid" id="savings-stats">
+          <div class="stat-item transport-raw">
+            <span class="stat-label">Raw JSON</span>
+            <span class="stat-value" id="savings-raw">0%</span>
+          </div>
+          <div class="stat-item transport-gzip">
+            <span class="stat-label">Gzip</span>
+            <span class="stat-value" id="savings-gzip">--</span>
+          </div>
+          <div class="stat-item transport-jsonpatch">
+            <span class="stat-label">JSON Patch</span>
+            <span class="stat-value" id="savings-jsonPatch">--</span>
+          </div>
+          <div class="stat-item transport-preddelta hero-stat">
+            <span class="stat-label">Predictive Delta</span>
+            <span class="stat-value" id="savings-predictiveDelta">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-row">
+      <div class="card preview-card">
+        <h2>Live Data Preview</h2>
+        <div class="preview-scroll" id="data-preview">
+          <pre id="data-json">Waiting for data...</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="summary-overlay" hidden>
+    <div class="overlay-content">
+      <h2>Benchmark Complete</h2>
+      <div id="summary-body"></div>
+      <button class="btn btn-start" id="btn-dismiss-summary">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
