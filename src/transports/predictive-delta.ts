@@ -16,7 +16,11 @@ import type { TransportCodec, TransportMetrics } from '../core/types.js';
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
 
-/** Pack an array of 0/1 matchBits into a hex string. */
+/**
+ * Pack an array of 0/1 matchBits into a hex string.
+ * Each hex character encodes 4 bits (fields), MSB first.
+ * Example: [1,1,0,1, 0,1,0,0] → "d4"
+ */
 function packMatchBitsHex(bits: number[]): string {
   let hex = '';
   for (let i = 0; i < bits.length; i += 4) {
@@ -29,7 +33,11 @@ function packMatchBitsHex(bits: number[]): string {
   return hex;
 }
 
-/** Unpack a hex string back to an array of 0/1 matchBits. */
+/**
+ * Unpack a hex string back to an array of 0/1 matchBits.
+ * Inverse of {@link packMatchBitsHex}. May produce up to 3 trailing
+ * padding bits; the decoder ignores them since it iterates by field count.
+ */
 function unpackMatchBitsHex(hex: string): number[] {
   const bits: number[] = [];
   for (const ch of hex) {

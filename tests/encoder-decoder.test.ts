@@ -53,16 +53,18 @@ describe('Encoder warmup behavior', () => {
     }
   });
 
-  it('returns an EncodedMessage once warmup completes', () => {
+  it('returns null for the warmup-completing message, then encodes the next', () => {
     const encoder = new PredictiveDeltaEncoder(3);
 
-    // Feed 3 warmup messages (warmup completes on the 3rd)
-    for (let i = 0; i < 2; i++) {
+    // Feed 3 warmup messages — all return null, including the 3rd (which
+    // completes warmup internally but still returns null to keep encoder/
+    // decoder predictor state in sync).
+    for (let i = 0; i < 3; i++) {
       expect(encoder.encode(makeMessage(i))).toBeNull();
     }
 
-    // The 3rd message completes warmup and returns an encoded message
-    const result = encoder.encode(makeMessage(2));
+    // The 4th message is the first to return an EncodedMessage
+    const result = encoder.encode(makeMessage(3));
     expect(result).not.toBeNull();
     expect(result).toHaveProperty('seq');
     expect(result).toHaveProperty('matchBits');

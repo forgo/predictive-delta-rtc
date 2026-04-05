@@ -1,41 +1,5 @@
 import type { Scenario, ScenarioMessage } from '../core/types.js';
-
-/**
- * Simple seeded PRNG (LCG).
- */
-class SeededRandom {
-  private state: number;
-
-  constructor(seed: number) {
-    this.state = seed & 0x7fffffff;
-    if (this.state === 0) this.state = 1;
-  }
-
-  next(): number {
-    this.state = (this.state * 1664525 + 1013904223) & 0x7fffffff;
-    return this.state / 0x80000000;
-  }
-
-  /** Approximate Gaussian using Box-Muller (returns one sample). */
-  gaussian(mean: number, stddev: number): number {
-    const u1 = this.next() || 0.0001;
-    const u2 = this.next();
-    const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-    return mean + z * stddev;
-  }
-
-  chance(p: number): boolean {
-    return this.next() < p;
-  }
-
-  int(min: number, max: number): number {
-    return min + Math.floor(this.next() * (max - min + 1));
-  }
-
-  pick<T>(arr: readonly T[]): T {
-    return arr[Math.floor(this.next() * arr.length)];
-  }
-}
+import { SeededRandom } from './seeded-random.js';
 
 const WIND_DIRECTIONS = [0, 45, 90, 135, 180, 225, 270, 315] as const;
 const ALERT_TYPES = ['none', 'temperature', 'humidity', 'wind', 'pressure'] as const;

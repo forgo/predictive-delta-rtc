@@ -1,39 +1,5 @@
 import type { Scenario, ScenarioMessage } from '../core/types.js';
-
-/**
- * Simple seeded PRNG (LCG — linear congruential generator).
- * Period is 2^31. Good enough for deterministic test data.
- */
-class SeededRandom {
-  private state: number;
-
-  constructor(seed: number) {
-    this.state = seed & 0x7fffffff;
-    if (this.state === 0) this.state = 1;
-  }
-
-  /** Returns a float in [0, 1). */
-  next(): number {
-    // LCG parameters from Numerical Recipes
-    this.state = (this.state * 1664525 + 1013904223) & 0x7fffffff;
-    return this.state / 0x80000000;
-  }
-
-  /** Returns an integer in [min, max] inclusive. */
-  int(min: number, max: number): number {
-    return min + Math.floor(this.next() * (max - min + 1));
-  }
-
-  /** Pick a random element from an array. */
-  pick<T>(arr: readonly T[]): T {
-    return arr[Math.floor(this.next() * arr.length)];
-  }
-
-  /** Returns true with probability p. */
-  chance(p: number): boolean {
-    return this.next() < p;
-  }
-}
+import { SeededRandom } from './seeded-random.js';
 
 const USERS = ['user-alice', 'user-bob', 'user-carol'] as const;
 

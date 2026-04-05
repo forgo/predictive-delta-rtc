@@ -1,13 +1,12 @@
-#!/usr/bin/env tsx
 /**
- * CLI benchmark runner for predictive-delta-rtc.
+ * CLI benchmark runner for Predictive Delta RTC.
  *
- * Runs every transport against every scenario, verifies correctness,
- * and prints a formatted markdown report to stdout.
+ * Encodes every scenario through every transport, verifies lossless
+ * round-trip correctness, and prints a formatted comparison report.
  *
  * Usage:
- *   tsx src/benchmark/run.ts          # markdown report
- *   tsx src/benchmark/run.ts --json   # raw JSON output
+ *   npm run benchmark          # formatted markdown report
+ *   npm run benchmark -- --json  # raw JSON (for tooling / visualization)
  */
 
 import {

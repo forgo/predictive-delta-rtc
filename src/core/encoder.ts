@@ -44,11 +44,14 @@ export class PredictiveDeltaEncoder {
   encode(message: Record<string, unknown>): EncodedMessage | null {
     const flat = flatten(message);
 
-    // During warmup, let the analyzer collect stats
+    // During warmup, let the analyzer collect stats.
+    // When warmup completes (Nth message), the analyzer creates predictors and
+    // replays all N values into them. We return null for this message too so the
+    // transport sends it as raw — this keeps encoder/decoder predictor state
+    // identical (the decoder's feedRaw also replays the same N values, no more).
     if (!this.analyzer.isReady()) {
-      const result = this.analyzer.analyze(message);
-      if (!result) return null;
-      // Warmup just completed on this call — fall through to encode
+      this.analyzer.analyze(message);
+      return null;
     }
 
     const predictors = this.analyzer.getPredictors()!;

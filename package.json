@@ -1,10 +1,22 @@
 {
   "name": "predictive-delta-rtc",
   "version": "1.0.0",
-  "description": "Hierarchical Structural Prediction: bandwidth compression via per-field predictive delta encoding",
+  "description": "Bandwidth compression for structured real-time messages via per-field predictive delta encoding",
+  "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "keywords": [
+    "compression",
+    "delta-encoding",
+    "websocket",
+    "webrtc",
+    "real-time",
+    "bandwidth",
+    "predictive",
+    "iot",
+    "collaborative-editing"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/server/index.ts",

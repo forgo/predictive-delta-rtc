@@ -1,29 +1,5 @@
 import type { Scenario, ScenarioMessage } from '../core/types.js';
-
-/**
- * Simple seeded PRNG (LCG).
- */
-class SeededRandom {
-  private state: number;
-
-  constructor(seed: number) {
-    this.state = seed & 0x7fffffff;
-    if (this.state === 0) this.state = 1;
-  }
-
-  next(): number {
-    this.state = (this.state * 1664525 + 1013904223) & 0x7fffffff;
-    return this.state / 0x80000000;
-  }
-
-  int(min: number, max: number): number {
-    return min + Math.floor(this.next() * (max - min + 1));
-  }
-
-  pick<T>(arr: readonly T[]): T {
-    return arr[Math.floor(this.next() * arr.length)];
-  }
-}
+import { SeededRandom } from './seeded-random.js';
 
 const ALPHANUMERIC = 'abcdefghijklmnopqrstuvwxyz0123456789';
 

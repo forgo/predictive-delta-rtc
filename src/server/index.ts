@@ -1,9 +1,10 @@
-#!/usr/bin/env tsx
 /**
  * Combined HTTP + WebSocket server for the Predictive Delta RTC demo.
  *
- * - Serves static files from `public/` on port 3000
- * - WebSocket API for streaming scenario benchmarks to connected clients
+ * Serves the dashboard UI from `public/` and exposes a WebSocket API that
+ * streams scenario benchmarks to connected clients in real time.
+ *
+ * Start with: `npm run dev` (or `npx tsx src/server/index.ts`)
  */
 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
