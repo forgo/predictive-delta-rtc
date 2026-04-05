@@ -168,6 +168,9 @@ async function runScenarioForClient(ws: WebSocket, scenario: Scenario): Promise<
     if (seq >= messages.length) {
       // Build final summary
       const summary: Record<string, unknown> = {};
+      // Get raw bytes for compression ratio calculation
+      const rawTransport = transports.find(t => t.name === 'RawJSON');
+      const rawTotalBytes = rawTransport ? rawTransport.getMetrics().totalBytesOut : 1;
       for (const t of transports) {
         const m = t.getMetrics();
         const key = TRANSPORT_KEYS[t.name] ?? t.name;
@@ -176,6 +179,7 @@ async function runScenarioForClient(ws: WebSocket, scenario: Scenario): Promise<
           messagesSent: m.messagesSent,
           totalBytes: m.totalBytesOut,
           avgBytesPerMessage: m.totalBytesOut / m.messagesSent,
+          compressionRatio: rawTotalBytes / m.totalBytesOut,
           avgEncodingTimeUs:
             m.encodingTimeUs.reduce((a, b) => a + b, 0) / m.encodingTimeUs.length,
         };
@@ -250,7 +254,7 @@ function handleWsMessage(ws: WebSocket, raw: Buffer | string): void {
         description: s.description,
         messageCount: s.messageCount,
       }));
-      ws.send(JSON.stringify({ type: 'list', scenarios }));
+      ws.send(JSON.stringify({ type: 'scenarios', scenarios }));
       break;
     }
 
